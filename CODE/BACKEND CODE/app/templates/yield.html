@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yield Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<h2>🌽 Yield Prediction</h2>
+
+<!-- Numeric Inputs -->
+
+<input id="average_rainfall" placeholder="Average Rainfall (mm)">
+<input id="pesticides" placeholder="Pesticides Used (tonnes)">
+<input id="avg_temp" placeholder="Average Temperature (°C)">
+
+<br><br>
+
+<!-- Area Dropdown -->
+
+<label>Select Area (Country)</label>
+<select id="area">
+
+<option value="India">India</option>
+<option value="Brazil">Brazil</option>
+<option value="Argentina">Argentina</option>
+<option value="Australia">Australia</option>
+<option value="Canada">Canada</option>
+<option value="France">France</option>
+<option value="Germany">Germany</option>
+<option value="Pakistan">Pakistan</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Indonesia">Indonesia</option>
+<option value="Thailand">Thailand</option>
+<option value="Mexico">Mexico</option>
+<option value="Spain">Spain</option>
+<option value="Italy">Italy</option>
+<option value="South Africa">South Africa</option>
+
+</select>
+
+<br><br>
+
+<!-- Crop Dropdown -->
+
+<label>Select Crop</label>
+<select id="item">
+
+<option value="Maize">Maize</option>
+<option value="Potatoes">Potatoes</option>
+<option value="Rice, paddy">Rice, paddy</option>
+<option value="Sorghum">Sorghum</option>
+<option value="Soybeans">Soybeans</option>
+<option value="Wheat">Wheat</option>
+<option value="Cassava">Cassava</option>
+<option value="Sweet potatoes">Sweet potatoes</option>
+<option value="Plantains and others">Plantains and others</option>
+<option value="Yams">Yams</option>
+
+</select>
+
+<br><br>
+
+<!-- Language Selection -->
+
+<label>Select Explanation Language</label>
+
+<select id="language">
+<option value="English">English</option>
+<option value="hi">Hindi</option>
+<option value="te">Telugu</option>
+<option value="ta">Tamil</option>
+<option value="fr">French</option>
+</select>
+
+<br><br>
+
+<!-- Buttons -->
+
+<button onclick="predictYield()">Predict Yield</button>
+<button onclick="speakText('yieldExplanation')">🔊 Speak</button>
+
+<br><br>
+
+<h3 id="yieldResult"></h3>
+<p id="yieldExplanation"></p>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

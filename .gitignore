@@ -1,0 +1,8 @@
+venv/
+crop_env/
+llm_env/
+__pycache__/
+*.h5
+*.pkl
+*.csv
+.ipynb_checkpoints/

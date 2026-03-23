@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h2>🌾 Crop Recommendation</h2>
+
+<input id="N" placeholder="Nitrogen">
+<input id="P" placeholder="Phosphorus">
+<input id="K" placeholder="Potassium">
+<input id="temperature" placeholder="Temperature">
+<input id="humidity" placeholder="Humidity">
+<input id="ph" placeholder="pH">
+<input id="rainfall" placeholder="Rainfall">
+
+<br><br>
+
+<select id="language">
+    <option value="English">English</option>
+    <option value="hi">Hindi</option>
+    <option value="te">Telugu</option>
+    <option value="ta">Tamil</option>
+    <option value="fr">French</option>
+</select>
+
+<br><br>
+
+<button onclick="predictCrop()">Predict Crop</button>
+<button onclick="speakText('cropExplanation')">🔊 Speak</button>
+
+<h3 id="cropResult"></h3>
+<p id="cropExplanation"></p>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

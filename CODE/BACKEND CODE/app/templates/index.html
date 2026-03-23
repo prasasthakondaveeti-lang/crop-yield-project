@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Agriculture AI</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.section{
+display:none;
+margin-top:30px;
+}
+
+.btn-toggle{
+margin:10px;
+padding:10px 20px;
+cursor:pointer;
+}
+
+input,select{
+margin:8px;
+padding:8px;
+width:220px;
+}
+
+button{
+margin:8px;
+padding:8px 15px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>🌾 Smart Agriculture Prediction System</h1>
+
+
+<div>
+
+<button class="btn-toggle" onclick="showCrop()">Crop Recommendation</button>
+<button class="btn-toggle" onclick="showYield()">Yield Prediction</button>
+
+</div>
+
+
+
+<!-- ================= CROP SECTION ================= -->
+
+<div id="cropSection" class="section">
+
+<h2>Crop Recommendation</h2>
+
+<input id="N" placeholder="Nitrogen">
+<input id="P" placeholder="Phosphorus">
+<input id="K" placeholder="Potassium">
+<input id="temperature" placeholder="Temperature">
+<input id="humidity" placeholder="Humidity">
+<input id="ph" placeholder="pH">
+<input id="rainfall" placeholder="Rainfall">
+
+<br><br>
+
+<select id="languageCrop">
+
+<option value="English">English</option>
+<option value="hi">Hindi</option>
+<option value="te">Telugu</option>
+<option value="ta">Tamil</option>
+<option value="fr">French</option>
+
+</select>
+
+<br><br>
+
+<button onclick="predictCrop()">Predict Crop</button>
+<button onclick="speakText('cropExplanation')">🔊 Speak</button>
+
+<h3 id="cropResult"></h3>
+
+<p id="cropExplanation"></p>
+
+</div>
+
+
+
+<!-- ================= YIELD SECTION ================= -->
+
+<div id="yieldSection" class="section">
+
+<h2>Yield Prediction</h2>
+
+<input id="average_rainfall" placeholder="Rainfall (mm)">
+<input id="pesticides" placeholder="Pesticides (tonnes)">
+<input id="avg_temp" placeholder="Temperature (°C)">
+
+<br>
+
+<label>Country / Area</label>
+
+<br>
+
+<select id="area"></select>
+
+<br>
+
+<label>Crop Type</label>
+
+<br>
+
+<select id="item"></select>
+
+<br><br>
+
+<select id="languageYield">
+
+<option value="English">English</option>
+<option value="hi">Hindi</option>
+<option value="te">Telugu</option>
+<option value="ta">Tamil</option>
+<option value="fr">French</option>
+
+</select>
+
+<br><br>
+
+<button onclick="predictYield()">Predict Yield</button>
+<button onclick="speakText('yieldExplanation')">🔊 Speak</button>
+
+<h3 id="yieldResult"></h3>
+
+<p id="yieldExplanation"></p>
+
+</div>
+
+</div>
+
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>
